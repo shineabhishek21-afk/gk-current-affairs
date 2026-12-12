@@ -136,6 +136,43 @@ function showMessage(name){
  document.getElementById('home').classList.add('hidden');
  document.getElementById('content').classList.remove('hidden');
 }
+ async function submitRegistration(){
+
+  const name = document.getElementById('studentName').value.trim();
+  const exam = document.getElementById('studentExam').value;
+  const message = document.getElementById('registrationMessage');
+
+  if(name.length < 2){
+    message.textContent = 'Please enter your name (at least 2 characters).';
+    return;
+  }
+
+  if(!exam){
+    message.textContent = 'Please select your examination.';
+    return;
+  }
+
+  message.textContent = 'Submitting registration...';
+
+  const { error } = await supabase
+    .from('student_registrations')
+    .insert({
+      student_name: name,
+      exam: exam
+    });
+
+  if(error){
+    console.error(error);
+    message.textContent = 'Registration failed. Please try again.';
+    return;
+  }
+
+  message.textContent =
+    'Registration submitted successfully! Waiting for admin approval.';
+
+  document.getElementById('studentName').value = '';
+  document.getElementById('studentExam').value = '';
+}
 </script>
 
 <section id="registration" style="display:none;padding:24px;color:white;background:#0b1220;min-height:100vh">
