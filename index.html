@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d16">
+<title>GK CURRENT AFFAIRS</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090d16;color:#f4f6fa;font-family:Arial,sans-serif}
+header{padding:24px 18px 18px;background:#101827;border-bottom:1px solid #263044}
+.brand{color:#d8b45a;font-size:12px;letter-spacing:2px;font-weight:bold}
+h1{font-size:23px;margin:10px 0 5px}
+.sub{color:#9aa6b8;font-size:13px}
+main{padding:18px;max-width:750px;margin:auto;padding-bottom:90px}
+.welcome{background:#151f30;border:1px solid #29364b;border-radius:14px;padding:18px;margin-bottom:20px}
+.welcome h2{margin:0 0 8px;font-size:19px}
+.welcome p{color:#aab5c5;font-size:13px;line-height:1.5;margin:0}
+.section-title{font-size:16px;margin:22px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.tile{background:#121c2b;border:1px solid #26344a;border-radius:12px;padding:17px 13px;min-height:105px;text-align:left;color:#fff}
+.tile:active{background:#1c2a40}
+.tile .emoji{font-size:22px}
+.tile strong{display:block;margin-top:10px;font-size:14px}
+.tile small{display:block;color:#99a6b8;margin-top:5px;font-size:11px}
+.panel{background:#121c2b;border:1px solid #26344a;border-radius:12px;padding:16px;margin-bottom:11px}
+.panel strong{font-size:14px}
+.panel p{color:#aab5c5;font-size:13px;line-height:1.5}
+button{cursor:pointer}
+.action{background:#d8b45a;color:#10131a;border:0;border-radius:8px;padding:11px 15px;font-weight:bold}
+nav{position:fixed;bottom:0;left:0;right:0;background:#101827;border-top:1px solid #29364b;display:flex;justify-content:space-around;padding:10px 3px calc(10px + env(safe-area-inset-bottom))}
+nav button{background:none;border:0;color:#9aa6b8;font-size:11px;padding:5px}
+nav button.active{color:#e3bd62}
+nav span{display:block;font-size:19px;margin-bottom:4px}
+.hidden{display:none}
+.back{background:none;border:0;color:#d8b45a;padding:8px 0;font-size:14px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">YOUR COMPETITIVE EXAM PARTNER</div>
+ <h1>GK CURRENT AFFAIRS</h1>
+ <div class="sub">Learn • Practise • Improve</div>
+</header>
+<main>
+ <section id="home">
+  <div class="welcome">
+   <h2>Welcome to your study arena</h2>
+   <p>Prepare for SSC, Railway, UPSC, RSSB and State PSC examinations in one place.</p>
+  </div>
+  <div class="section-title">Study Dashboard</div>
+  <div class="grid">
+   <button class="tile" onclick="openPage('daily')"><span class="emoji">📰</span><strong>Daily Current Affairs</strong><small>Latest important updates</small></button>
+   <button class="tile" onclick="openPage('notes')"><span class="emoji">📚</span><strong>Study Notes</strong><small>Detailed topic-wise notes</small></button>
+   <button class="tile" onclick="openPage('practice')"><span class="emoji">📝</span><strong>Daily Practice</strong><small>Test your knowledge</small></button>
+   <button class="tile" onclick="openPage('mock')"><span class="emoji">🏆</span><strong>Mock Examinations</strong><small>Exam preparation tests</small></button>
+   <button class="tile" onclick="openPage('previous')"><span class="emoji">📖</span><strong>Previous Questions</strong><small>Past exam questions</small></button>
+   <button class="tile" onclick="openPage('revision')"><span class="emoji">🔄</span><strong>Revision Centre</strong><small>Weekly and monthly revision</small></button>
+  </div>
+  <div class="section-title">Choose your examination</div>
+  <div class="grid">
+   <button class="tile" onclick="showMessage('SSC section')">🎯<strong>SSC</strong></button>
+   <button class="tile" onclick="showMessage('Railway / RRB section')">🚆<strong>Railway / RRB</strong></button>
+   <button class="tile" onclick="showMessage('UPSC section')">🏛️<strong>UPSC</strong></button>
+   <button class="tile" onclick="showMessage('RSSB section')">📘<strong>RSSB</strong></button>
+  </div>
+ </section>
+ <section id="content" class="hidden">
+  <button class="back" onclick="openPage('home')">← Back to Dashboard</button>
+  <h2 id="pageTitle"></h2>
+  <div class="panel">
+   <strong id="pageHeading">Content will appear here</strong>
+   <p>This section is ready for your approved study materials. The admin publishing system and database will be connected in the next development stages.</p>
+  </div>
+ </section>
+</main>
+<nav>
+ <button class="active" onclick="openPage('home',this)"><span>⌂</span>Home</button>
+ <button onclick="openPage('daily',this)"><span>📰</span>Current Affairs</button>
+ <button onclick="openPage('practice',this)"><span>✎</span>Practice</button>
+ <button onclick="openPage('revision',this)"><span>↻</span>Revision</button>
+ <button onclick="openPage('profile',this)"><span>◉</span>Profile</button>
+</nav>
+<script>
+const tg=window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();}
+const titles={
+home:'Home',daily:'Daily Current Affairs',notes:'Study Notes',
+practice:'Daily Practice Tests',mock:'Mock Examinations',
+previous:'Previous Questions',revision:'Revision Centre',
+profile:'Student Profile'
+};
+function openPage(id,button){
+ document.getElementById('home').classList.toggle('hidden',id!=='home');
+ document.getElementById('content').classList.toggle('hidden',id==='home');
+ document.getElementById('pageTitle').textContent=titles[id]||id;
+ document.getElementById('pageHeading').textContent=titles[id]||id;
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(button)button.classList.add('active');
+ else if(id==='home')document.querySelector('nav button').classList.add('active');
+}
+function showMessage(name){
+ document.getElementById('pageHeading').textContent=name;
+ document.getElementById('pageTitle').textContent='Examination';
+ document.getElementById('home').classList.add('hidden');
+ document.getElementById('content').classList.remove('hidden');
+}
+</script>
+</body>
+</html>
