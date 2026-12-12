@@ -109,5 +109,32 @@ function showMessage(name){
  document.getElementById('content').classList.remove('hidden');
 }
 </script>
+
+<section id="registration" style="display:none;padding:24px;color:white;background:#0b1220;min-height:100vh">
+  <h2>Student Registration</h2>
+  <p>Join GK CURRENT AFFAIRS</p>
+
+  <label>Your Name</label>
+  <input id="studentName" type="text" placeholder="Enter your name"
+    style="display:block;width:100%;padding:14px;margin:12px 0">
+
+  <label>Select Examination</label>
+  <select id="studentExam"
+    style="display:block;width:100%;padding:14px;margin:12px 0">
+    <option value="">Choose examination</option>
+    <option>SSC</option>
+    <option>Railway / RRB</option>
+    <option>UPSC</option>
+    <option>RSSB</option>
+    <option>State PSC</option>
+  </select>
+
+  <button onclick="submitRegistration()"
+    style="padding:14px;width:100%;background:#d6aa45;color:#111">
+    Submit Registration
+  </button>
+
+  <p id="registrationMessage"></p>
+</section> 
 </body>
 </html>
