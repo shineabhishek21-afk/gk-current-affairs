@@ -111,6 +111,15 @@ function openPage(id,button){
  if(button)button.classList.add('active');
  else if(id==='home')document.querySelector('nav button').classList.add('active');
 }
+ 
+function openRegistration(){
+ document.getElementById('home').classList.add('hidden');
+ document.getElementById('content').classList.add('hidden');
+ document.getElementById('registration').style.display='block';
+ document.querySelector('nav').style.display='none';
+ window.scrollTo(0,0);
+}
+
 function showMessage(name){
  document.getElementById('pageHeading').textContent=name;
  document.getElementById('pageTitle').textContent='Examination';
